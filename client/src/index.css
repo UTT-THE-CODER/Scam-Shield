@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0a1a33;
+  --color-safe: #3ddc97;
+  --color-danger: #ff6b6b;
+}
+
+body { background: var(--color-navy); color: #e8eef7; }
