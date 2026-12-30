@@ -13,8 +13,8 @@ export default function Layout() {
         <button className="rounded-md border border-white/30 px-3 py-1" onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}>
           {lang === 'en' ? 'हिंदी' : 'English'}
         </button>
-        <nav className="flex w-full gap-5 sm:order-first sm:w-auto">
-          {[['/message', 'nav.message'], ['/url', 'nav.url'], ['/tips', 'nav.tips']].map(([to, key]) => (
+        <nav className="flex w-full flex-wrap gap-x-5 gap-y-1 sm:order-first sm:w-auto">
+          {[['/message', 'nav.message'], ['/url', 'nav.url'], ['/reports', 'nav.reports'], ['/tips', 'nav.tips']].map(([to, key]) => (
             <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'text-safe underline underline-offset-4' : '')}>
               {t(key)}
             </NavLink>

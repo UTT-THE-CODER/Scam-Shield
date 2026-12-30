@@ -49,5 +49,20 @@
   "tips.2": "Contact your bank using the number on your card.",
   "tips.3": "Do not install apps sent in messages.",
   "tips.4": "In India, report cyber fraud on 1930 or at cybercrime.gov.in.",
-  "about": "ScamShield is a student project that helps people spot warning signs. It is not a bank or police service."
+  "about": "ScamShield is a student project that helps people spot warning signs. It is not a bank or police service.",
+  "nav.reports": "Reports",
+  "report.title": "Community reports",
+  "report.note": "Reports are public and not verified. Do not include names, numbers or passwords.",
+  "report.category": "Scam type",
+  "report.desc": "What happened? (20 to 500 characters)",
+  "report.send": "Post report",
+  "report.sent": "Report posted",
+  "report.empty": "No reports yet. Post the first one.",
+  "report.fail": "Reports are unavailable. Try again later.",
+  "cat.bank": "Bank or KYC",
+  "cat.otp": "OTP theft",
+  "cat.job": "Job offer",
+  "cat.prize": "Lottery or prize",
+  "cat.link": "Suspicious link",
+  "cat.other": "Other"
 }
