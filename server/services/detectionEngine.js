@@ -35,7 +35,13 @@ export function scanMessage(message) {
   const has = (id) => matched.some((r) => r.id === id);
   if (has('urgency') && (has('otp') || has('password_pin'))) matched.push(COMBO_RULE);
 
-  return result(matched, bad.flatMap((l) => l.reasons));
+  // The exact phrases that triggered rules, so the app can highlight them.
+  const phrases = matched.flatMap((r) => (r.patterns || []).map((p) => text.match(p)?.[0])).filter(Boolean);
+  const badUrls = (message.match(URL_IN_TEXT) || [])
+    .map((u) => u.replace(/[.,!?)।]+$/, ''))
+    .filter((u) => analyzeUrl(u)?.suspicious);
+
+  return { ...result(matched, bad.flatMap((l) => l.reasons)), matches: [...new Set([...phrases, ...badUrls])] };
 }
 
 export function scanUrl(input) {

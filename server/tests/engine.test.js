@@ -34,3 +34,8 @@ test('URLs', () => {
   for (const u of ['javascript:alert(1)', 'file:///etc/passwd', 'data:text/html,x', 'hello'])
     assert.equal(scanUrl(u), null, u);
 });
+
+test('returns the phrases to highlight', () => {
+  const { matches } = scanMessage('Urgent! Send OTP at http://bit.ly/a');
+  assert.ok(matches.includes('Urgent') && matches.includes('http://bit.ly/a'));
+});

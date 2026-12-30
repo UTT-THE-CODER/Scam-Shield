@@ -1,9 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0a1a33;
+  --color-navy: #07142b;
+  --color-panel: #0f2142;
+  --color-line: #23406b;
   --color-safe: #3ddc97;
   --color-danger: #ff6b6b;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
 }
 
-body { background: var(--color-navy); color: #e8eef7; }
+body { background: radial-gradient(900px 500px at 80% -10%, #143a63 0%, transparent 70%) no-repeat, var(--color-navy); color: #e8eef7; min-height: 100vh; }
+
+@layer components {
+  .panel { @apply rounded-2xl border border-line bg-panel p-5 sm:p-7; }
+  .field { @apply mt-3 w-full rounded-xl border border-line bg-navy p-4 text-base text-white placeholder:text-slate-400 focus:border-safe focus:outline-2 focus:outline-safe; }
+  .btn { @apply inline-block cursor-pointer rounded-xl bg-safe px-6 py-3 font-bold text-navy hover:brightness-110 disabled:cursor-not-allowed disabled:bg-line disabled:text-slate-300; }
+}
