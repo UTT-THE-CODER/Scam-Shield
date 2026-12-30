@@ -92,4 +92,4 @@ Call **1930** or report it at [cybercrime.gov.in](https://cybercrime.gov.in), an
 
 ---
 
-Built solo as a hackathon project by a BTech student.
+Built solo as a hackathon project by Uttkarsh.
