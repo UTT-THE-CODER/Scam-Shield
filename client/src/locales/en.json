@@ -94,5 +94,6 @@
   "quiz.wrong": "Not quite.",
   "quiz.a1": "This is a scam. A PIN is only for paying.",
   "quiz.a2": "This looks like a normal alert. Still, only use an OTP you asked for.",
-  "quiz.a3": "This is a scam. Real prizes do not ask you to pay first."
+  "quiz.a3": "This is a scam. Real prizes do not ask you to pay first.",
+  "flag.multiple_url_signs": "Several warning signs in one link"
 }

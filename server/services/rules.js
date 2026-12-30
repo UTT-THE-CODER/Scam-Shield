@@ -23,3 +23,7 @@ export const RULES = [
 
 export const URL_RULE = { id: 'suspicious_url', label: 'Suspicious URL pattern', points: 25 };
 export const COMBO_RULE = { id: 'credentials_under_pressure', label: 'Secret code demanded under pressure', points: 15 };
+
+// Extra points when one link shows several signs: two give Medium, three or more give High.
+export const stackedRule = (count) =>
+  count < 2 ? null : { id: 'multiple_url_signs', label: 'Several warning signs in one link', points: count >= 3 ? 35 : 20 };

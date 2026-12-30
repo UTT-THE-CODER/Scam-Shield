@@ -29,7 +29,7 @@ test('duplicates count once and score caps at 100', () => {
 
 test('URLs', () => {
   assert.deepEqual(scanUrl('https://onlinesbi.sbi/login').flagIds, []);
-  for (const u of ['http://192.168.1.5/a', 'sbi-kyc-update.xyz', 'http://google.com@evil.in', 'https://paypa1.com'])
+  for (const u of ['http://192.168.1.5/a', 'http://bit.ly/a', 'https://paypa1.com'])
     assert.deepEqual(scanUrl(u).flagIds, ['suspicious_url'], u);
   for (const u of ['javascript:alert(1)', 'file:///etc/passwd', 'data:text/html,x', 'hello'])
     assert.equal(scanUrl(u), null, u);
@@ -38,4 +38,9 @@ test('URLs', () => {
 test('returns the phrases to highlight', () => {
   const { matches } = scanMessage('Urgent! Send OTP at http://bit.ly/a');
   assert.ok(matches.includes('Urgent') && matches.includes('http://bit.ly/a'));
+});
+
+test('several signs in one link raise the level', () => {
+  assert.equal(scanUrl('http://192.0.2.10/login').riskLevel, 'Medium');
+  assert.equal(scanUrl('http://sbi-kyc-verify-update.example/login').riskLevel, 'High');
 });

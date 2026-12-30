@@ -1,4 +1,4 @@
-import { RULES, URL_RULE, COMBO_RULE } from './rules.js';
+import { RULES, URL_RULE, COMBO_RULE, stackedRule } from './rules.js';
 import { analyzeUrl } from './urlAnalyzer.js';
 
 const URL_IN_TEXT = /(?<![@\w.-])(https?:\/\/[^\s<>"']+|(?:[a-z0-9-]+\.)+(?:com|in|net|org|info|xyz|top|click|link|ly|co|me|cc|gd|gy|at|sbi)\b(?:\/[^\s<>"']*)?)/gi;
@@ -31,6 +31,8 @@ export function scanMessage(message) {
   const links = (message.match(URL_IN_TEXT) || []).map((u) => analyzeUrl(u.replace(/[.,!?)।]+$/, '')));
   const bad = links.filter((l) => l?.suspicious);
   if (bad.length) matched.push(URL_RULE);
+  const stacked = stackedRule(Math.max(0, ...bad.map((l) => l.reasons.length)));
+  if (stacked) matched.push(stacked);
 
   const has = (id) => matched.some((r) => r.id === id);
   if (has('urgency') && (has('otp') || has('password_pin'))) matched.push(COMBO_RULE);
@@ -48,6 +50,8 @@ export function scanUrl(input) {
   const analysis = analyzeUrl(input);
   if (!analysis) return null;
   const matched = analysis.suspicious ? [URL_RULE] : [];
+  const stacked = stackedRule(analysis.reasons.length);
+  if (stacked) matched.push(stacked);
   if (/\.apk$/i.test(input.trim().split(/[?#]/)[0])) matched.push(RULES.find((r) => r.id === 'apk'));
   return result(matched, analysis.reasons);
 }
